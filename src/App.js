@@ -182,7 +182,7 @@ export default function App() {
         .from('v_perdas').select('*');
 
       // Tempo por etapa
-      const { data: tempoData } = await supabase.rpc('get_tempo_etapas').catch(() => ({ data: null }));
+      const { data: tempoData } = await supabase.rpc('get_tempo_etapas').then(r => r).catch(() => ({ data: null }));
 
       setData({
         kpi:      kpiRes.data || {},
